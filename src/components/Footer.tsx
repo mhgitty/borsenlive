@@ -61,8 +61,6 @@ export async function Footer({
   const mediaLogos   = mediaLogosProp   ?? settings?.footerMediaLogos   ?? []
   const trustIcons   = trustIconsProp   ?? settings?.footerTrustIcons   ?? []
   const note         = replaceDateVars(noteProp ?? settings?.footerNote ?? `© ${year} Borsenlive.dk`)
-  const cloudTitle   = settings?.footerLinkCloudTitle ?? null
-  const cloud: { label: string; url: string }[] = settings?.footerLinkCloud ?? []
   const disclaimer   = disclaimerProp   ?? settings?.footerDisclaimer   ?? 'Siden indeholder affiliate-links'
   const bottomNav    = bottomNavProp    ?? settings?.footerBottomNav    ?? []
   const socialLinks  = socialLinksProp  ?? settings?.socialLinks        ?? null
@@ -93,25 +91,6 @@ export async function Footer({
 
       {longDisclaimer && (
         <div className="footer-about"><p>{longDisclaimer}</p></div>
-      )}
-
-      {cloud.length > 0 && (
-        <div className="footer-cloud">
-          <details>
-            <summary>
-              {cloudTitle || 'Elselskaber i din by'}
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', fontWeight: 500, color: 'var(--text-muted)', fontSize: '13px' }}>
-                {cloud.length} byer
-                <svg className="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
-              </span>
-            </summary>
-            <div className="footer-cloud-list">
-              {[...cloud].sort((a, b) => a.label.localeCompare(b.label, 'da')).map((l, i) => (
-                <Link key={l.url + i} href={l.url || '/'}>{l.label}</Link>
-              ))}
-            </div>
-          </details>
-        </div>
       )}
 
       {(mediaLogos.length > 0 || trustIcons.length > 0) && (
